@@ -13,8 +13,8 @@
 @font-face{font-family:"Instrument Serif";font-weight:400;font-display:swap;src:url(assets/fonts/instrument-serif-400.woff2) format("woff2")}
 *{margin:0;padding:0;box-sizing:border-box}
 /* 1u = 1px of the 1440px layout */
-:root{--u:calc(100vw/1440);--ink:#1A1919;--ink60:rgba(26,25,25,.65);--paper:#F4F4F4;--matcha:#E1E8C9;--out:cubic-bezier(.22,1,.36,1)}
-html{scroll-behavior:smooth}
+:root{--u:calc(var(--w,100vw)/1440);--ink:#1A1919;--ink60:rgba(26,25,25,.65);--paper:#F4F4F4;--matcha:#E1E8C9;--out:cubic-bezier(.22,1,.36,1)}
+html{scroll-behavior:smooth;overflow-y:scroll}
 body{background:var(--paper);color:var(--ink);overflow-x:clip;font:400 calc(16*var(--u))/1.4 Inter,sans-serif;letter-spacing:-.008em;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
 img{display:block}
@@ -24,7 +24,7 @@ section{margin-bottom:calc(150*var(--u))}
 h2,.serif{font:400 calc(56*var(--u))/1.2 "Instrument Serif",serif;letter-spacing:-.01em;-webkit-text-stroke:calc(1.6*var(--u)) rgba(26,25,25,.4);paint-order:stroke fill}
 h3{font-weight:600;font-size:calc(24*var(--u));line-height:1.2;letter-spacing:-.03em}
 .dim{color:var(--ink60)}
-.halves{position:sticky;width:100vw;height:calc(784*var(--u));clip-path:url(#halves);overflow:hidden}
+.halves{position:sticky;width:var(--w,100vw);height:calc(784*var(--u));clip-path:url(#halves);overflow:hidden}
 canvas{position:absolute;display:block;pointer-events:none}
 
 /* hero */
@@ -145,7 +145,7 @@ nav .pill:hover{background:var(--ink);color:#fff}
 
 /* mobile: 1u = 1px of the 390px layout */
 @media(max-width:900px){
-:root{--u:calc(100vw/390)}
+:root{--u:calc(var(--w,100vw)/390)}
 .mb{display:inline}.dk{display:none!important}
 body{font-size:calc(14*var(--u))}
 section{margin-bottom:calc(80*var(--u))}
@@ -214,7 +214,7 @@ footer .big{left:0;top:calc(630*var(--u));width:100%;font-size:calc(96*var(--u))
 </style>
 </head>
 <body>
-<script>document.documentElement.classList.add('js')</script>
+<script>{const d=document.documentElement,w=()=>d.style.setProperty('--w',d.clientWidth+'px');d.classList.add('js');w();addEventListener('resize',w)}</script>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <clipPath id="halves" clipPathUnits="objectBoundingBox"><rect width=".5" height="1" rx=".027778" ry=".05102"/><rect x=".5" width=".5" height="1" rx=".027778" ry=".05102"/></clipPath>
 <symbol id="play" viewBox="0 0 27 27"><path d="M7.863 19.273V7.044c0-1.603 1.746-2.596 3.124-1.777l10.44 6.201c1.358.808 1.346 2.779-.023 3.569l-10.44 6.027c-1.378.796-3.101-.199-3.101-1.791Z" fill="currentColor" stroke="currentColor" stroke-width="1.41"/></symbol>
