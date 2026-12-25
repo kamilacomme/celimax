@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Celimax: New Edition. Packaging concept by Kamila Comme</title>
 <meta name="description" content="Cleansing pads, repackaged as vinyl. An independent packaging concept, not an official Celimax product.">
+<link rel="preload" as="image" href="assets/hero/000.webp" media="(min-width:900.02px)" fetchpriority="high">
+<link rel="preload" as="image" href="assets/hero-m/000.webp" media="(max-width:900px)" fetchpriority="high">
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/instrument-serif-400.woff2" crossorigin>
 <style>
 @font-face{font-family:Inter;font-weight:400;font-display:swap;src:url(assets/fonts/inter-400.woff2) format("woff2")}
 @font-face{font-family:Inter;font-weight:500;font-display:swap;src:url(assets/fonts/inter-500.woff2) format("woff2")}
@@ -44,7 +47,7 @@ nav{position:absolute;left:calc(532*var(--u));display:flex;gap:calc(10*var(--u))
 .btn:active .pill,.btn:active i{transform:scale(.97)}
 #hero h1{position:absolute;left:calc(35*var(--u));top:calc(96.3*var(--u));font:400 calc(283.53*var(--u))/1.2 "Instrument Serif",serif;letter-spacing:0;white-space:nowrap;-webkit-text-stroke:calc(3.3*var(--u)) var(--ink);paint-order:stroke fill}
 #tag{position:absolute;left:calc(35*var(--u));top:calc(705*var(--u));width:calc(280*var(--u))}
-#hc{left:calc(480*var(--u));top:0;width:calc(960*var(--u));height:calc(784*var(--u))}
+#hc{background:url(assets/hero/000.webp) 0 0/100% 100% no-repeat;left:calc(480*var(--u));top:0;width:calc(960*var(--u));height:calc(784*var(--u))}
 
 /* intro */
 .panel{background:#fff;border-radius:calc(40*var(--u))}
@@ -137,7 +140,7 @@ nav .pill:hover{background:var(--ink);color:#fff}
 .btn:hover i{transform:translateX(calc(8*var(--u)))}
 .btn:hover .pl{opacity:0;transform:scale(.4)}
 .btn:hover .pa{opacity:1;transform:none}
-.card:hover>img,.card:hover>video{transform:scale(1.035)}
+.card:hover>img{transform:scale(1.035)}
 .tile:hover img{transform:scale(1.06) rotate(-3deg)}
 .q:hover{box-shadow:inset 0 0 0 1px #d6d6d6}
 }
@@ -163,7 +166,7 @@ h3,.logo{font-size:calc(20*var(--u))}
 nav{display:none}
 #hero h1{left:calc(20*var(--u));top:calc(98*var(--u));width:calc(350*var(--u));font-size:calc(104*var(--u));line-height:1;text-align:center;white-space:normal;-webkit-text-stroke-width:calc(1.2*var(--u))}
 #tag{left:0;top:calc(314*var(--u));width:100%;text-align:center}
-#hc{left:0;top:calc(234*var(--u));width:calc(390*var(--u));height:calc(486*var(--u))}
+#hc{background-image:url(assets/hero-m/000.webp);left:0;top:calc(234*var(--u));width:calc(390*var(--u));height:calc(486*var(--u))}
 #intro{height:calc(546*var(--u))}
 #intro h2{width:calc(302*var(--u))}
 .tile{width:calc(72*var(--u));height:calc(72*var(--u))}
@@ -241,7 +244,7 @@ footer .big{left:0;top:calc(630*var(--u));width:100%;font-size:calc(96*var(--u))
 <div class="tile" data-s="-.7" style="--x:1186;--y:350"><img src="assets/img/tile-2.webp" alt=""></div>
 <div class="tile" data-s="-1" style="--x:144;--y:488"><img src="assets/img/tile-3.webp" alt=""></div>
 <div class="tile" data-s=".6" style="--x:961;--y:40"><img src="assets/img/tile-4.webp" alt=""></div></div>
-<div class="row"><div class="card r"><video id="face" src="assets/video/face.mp4" poster="assets/img/face.webp" autoplay muted loop playsinline preload="auto" aria-label="Woman wiping her cheek with a round cleansing pad"></video></div>
+<div class="row"><div class="card r"><video id="face" src="assets/video/face-loop.mp4" poster="assets/img/face.webp" muted loop playsinline preload="none" aria-label="Woman wiping her cheek with a round cleansing pad"></video></div>
 <div class="card green r" style="--d:.1s"><h2>One-touch play.</h2><p class="dim">One hand, no fiddling. The lid over the pad tray lifts at a press, so the pad is ready the moment you reach for it. Nothing to unscrew, nothing to peel, no sticky mess.</p><a class="btn" href="#box"><span class="pill">Shop the drop</span><i><svg aria-hidden="true"><use class="pl" href="#play"/><use class="pa" href="#pause"/></svg></i></a></div></div>
 </section>
 
@@ -299,13 +302,13 @@ function scrub(track,box,canvas,src,rest,map){
   track=id(track);box=id(box);
   const load=i=>{if(im[i]&&!im[i].src)im[i].src=src[i]};
   /* key frames first, then the rest, so scrubbing works before everything has arrived */
-  function start(){started=true;load(Math.round(rest*(src.length-1)));load(0);for(const s of[8,4,2,1])for(let i=0;i<src.length;i+=s)load(i)}
+  function start(){started=true;const k=still?Math.round(rest*(src.length-1)):0;im[k].fetchPriority="high";im[k].onload=im[k].onerror=()=>{for(const s of[8,4,2,1])for(let i=0;i<src.length;i+=s)load(i)};load(k)}
   const ready=k=>{for(let j=0;j<src.length;j++)for(const n of[k-j,k+j])if(im[n]&&im[n].complete&&im[n].naturalWidth)return n;return -1};
   return dt=>{const b=track.getBoundingClientRect();if(!started&&b.top<innerHeight*3)start();
     const top=parseFloat(getComputedStyle(box).top)||0,g=still?rest:cl((top-b.top)/(track.offsetHeight-box.offsetHeight));
     if(cur===null)cur=g;cur+=(g-cur)*(1-Math.exp(-dt/95));if(Math.abs(g-cur)<1e-4)cur=g;
     const want=Math.round((map?map(cur):cur)*(src.length-1)),k=ready(want);
-    if(k>=0&&k!==last){c.clearRect(0,0,cv.width,cv.height);c.drawImage(im[k],0,0,cv.width,cv.height);const d=k>=last?1:-1;last=k;for(let j=1;j<6;j++){const n=im[k+d*j];if(n&&n.src)n.decode().catch(()=>{})}}
+    if(k>=0&&k!==last){if(last<0)cv.style.background="none";c.clearRect(0,0,cv.width,cv.height);c.drawImage(im[k],0,0,cv.width,cv.height);const d=k>=last?1:-1;last=k;for(let j=1;j<6;j++){const n=im[k+d*j];if(n&&n.src)n.decode().catch(()=>{})}}
     return[last,cur]}}
 if(M)for(const[k,w,h]of[['hc',1170,1458],['ec',1170,1620],['fc',1170,1254]]){id(k).width=w;id(k).height=h}
 const P=$('#lines path'),C=$('#lines circle'),T=$('.co'),ease=x=>1-Math.pow(1-x,3);
@@ -331,7 +334,7 @@ const ft=id('footTrack'),fit=()=>{ft.style.marginTop='0px';const b=ft.getBoundin
 /* video plays only while it is on screen */
 const face=id('face');face.muted=true;/*VIDEO*/let seen=false;
 const playFace=()=>{if(seen&&!still&&face.paused)face.play().catch(()=>{})};
-if(still){face.autoplay=false;face.pause()}
+new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){face.preload='auto';o.disconnect()}},{rootMargin:'100% 0px'}).observe(face);
 new IntersectionObserver(e=>{seen=e[0].isIntersecting;seen?playFace():face.pause()},{threshold:.1}).observe(face);
 /* some browsers refuse the first try (low power mode, slow load): try again when data arrives or on any touch */
 for(const t of['loadeddata','canplay'])face.addEventListener(t,playFace);
