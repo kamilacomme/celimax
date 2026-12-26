@@ -88,7 +88,7 @@ nav{position:absolute;left:calc(532*var(--u));display:flex;gap:calc(10*var(--u))
 #qa>div:first-child{width:calc(400*var(--u));flex:none}
 #qa>div:first-child p{width:calc(300*var(--u));margin-top:calc(16*var(--u))}
 .list{flex:1;display:flex;flex-direction:column;gap:calc(16*var(--u))}
-.q{background:var(--paper);border-radius:calc(20*var(--u));box-shadow:inset 0 0 0 1px transparent;transition:box-shadow .25s}
+.q{background:var(--paper);border-radius:calc(20*var(--u));cursor:pointer}
 .q button{all:unset;box-sizing:border-box;width:100%;padding:calc(32*var(--u));display:flex;align-items:center;justify-content:space-between;cursor:pointer;border-radius:inherit}
 .q button:focus-visible{outline:2px solid #5d7a2a;outline-offset:-3px}
 .q i{position:relative;width:calc(36*var(--u));height:calc(36*var(--u));border-radius:50%;background:#fff;flex:none;transition:transform .5s var(--out)}
@@ -104,14 +104,24 @@ nav{position:absolute;left:calc(532*var(--u));display:flex;gap:calc(10*var(--u))
 /* reviews */
 #reviews{text-align:center}
 #reviews>p{margin:calc(16*var(--u)) auto calc(56*var(--u));width:calc(500*var(--u))}
-.rail{display:flex;gap:calc(10*var(--u));padding:0 calc(35*var(--u));overflow-x:auto;scrollbar-width:none;cursor:grab;text-align:left;user-select:none}
+.strip{display:flex;gap:calc(10*var(--u));width:max-content;padding:0 calc(35*var(--u))}
+.rail{overflow-x:auto;scrollbar-width:none;cursor:grab;text-align:left;user-select:none}
 .rail::-webkit-scrollbar{display:none}
 .rail.drag{cursor:grabbing}
+/* wide screens: the block stays put while the page scroll moves the cards sideways */
+@media(min-width:900.02px){
+.js #reviews{position:sticky;top:min(calc((100vh - 613*var(--u))/2),calc(100vh - 640*var(--u)));margin-bottom:0}
+.js #revTrack{margin-bottom:calc(150*var(--u))}
+.js #revTrack:after{content:"";display:block;height:calc(640*var(--u))}
+.js .rail{overflow:hidden;touch-action:pan-y}
+.js .strip{will-change:transform}
+}
 .rail .card{flex:none;width:calc(450*var(--u));height:calc(430*var(--u))}
 .rev{padding:calc(32*var(--u));display:flex;flex-direction:column;justify-content:space-between;background:#fff}
 .rev.m{background:var(--matcha)}
 .stars{display:flex;align-items:center;gap:calc(2*var(--u));margin-bottom:calc(24*var(--u));height:calc(33*var(--u))}
 .stars svg{width:calc(173.6*var(--u));height:calc(33.1*var(--u))}
+.stars svg.half{width:calc(160.2*var(--u))}
 .rev b{display:block;font-weight:700}
 
 /* footer */
@@ -142,7 +152,8 @@ nav .pill:hover{background:var(--ink);color:#fff}
 .btn:hover .pa{opacity:1;transform:none}
 .card:hover>img{transform:scale(1.035)}
 .tile:hover img{transform:scale(1.06) rotate(-3deg)}
-.q:hover{box-shadow:inset 0 0 0 1px #d6d6d6}
+/* the plus makes a quarter turn, colours stay */
+.q:hover i{transform:rotate(90deg)}.q.open:hover i{transform:rotate(135deg)}
 }
 .btn:focus-visible .pl{opacity:0}.btn:focus-visible .pa{opacity:1;transform:none}
 
@@ -159,7 +170,7 @@ h3,.logo{font-size:calc(20*var(--u))}
 .card,.q{border-radius:calc(10*var(--u))}
 .pill{line-height:calc(20*var(--u))}
 .btn{align-items:center}
-.row,.col,.rail,.list{gap:calc(10*var(--u))}
+.row,.col,.strip,.list{gap:calc(10*var(--u))}
 #heroTrack{height:calc(720*var(--u) + 110vh)}
 #hero{height:calc(720*var(--u));top:min(0px,calc(100svh - 720*var(--u)));clip-path:url(#halves-h)}
 #hero header{left:calc(20*var(--u));top:calc(20*var(--u));width:calc(350*var(--u))}
@@ -198,7 +209,8 @@ nav{display:none}
 .a p{width:auto;padding:0 calc(24*var(--u)) calc(24*var(--u))}
 .open .a{margin-top:calc(-16*var(--u))}
 #reviews>p{width:auto;margin:calc(16*var(--u)) calc(20*var(--u)) calc(32*var(--u))}
-.rail{flex-direction:column;padding:0 calc(20*var(--u));cursor:auto;user-select:auto;overflow:visible}
+.rail{cursor:auto;user-select:auto;overflow:visible}
+.strip{flex-direction:column;width:auto;padding:0 calc(20*var(--u))}
 .rail .card{width:100%;height:calc(320*var(--u))}
 .rail .rev{height:auto;padding:calc(24*var(--u));gap:calc(24*var(--u))}
 #footTrack{height:calc(856*var(--u) + 110vh)}
@@ -276,13 +288,13 @@ footer .big{left:0;top:calc(630*var(--u));width:100%;font-size:calc(96*var(--u))
 <div class="q"><button aria-expanded="false" aria-controls="a4"><h3>Is this a real Celimax product?</h3><i></i></button><div class="a" id="a4"><div><p class="dim">No. This is an independent packaging concept by Kamila Comme, made for her portfolio. It is not an official Celimax product.</p></div></div></div>
 </div></section>
 
-<section id="reviews"><h2 class="r">Fan club reviews</h2><p class="dim r">Don’t just take our word for it, listen to the crowd.<br>Here’s what’s playing in our loyal fan club.</p>
-<div class="rail r" tabindex="0" role="region" aria-label="Fan club reviews">
-<div class="card rev"><h3>"The packaging is iconic! I keep it on my shelf like a real record player."</h3><div><div class="stars"><svg viewBox="0 0 173.6 33.1" aria-hidden="true"><use href="#star"/><use href="#star" x="35.12"/><use href="#star" x="70.24"/><use href="#star" x="105.36"/><g clip-path="inset(0 50% 0 0)"><use href="#star" x="140.47"/></g></svg><span class="dim">4.9</span></div><b>@GlowGirl_99</b><span class="dim">20 y.o., dehydrated skin</span></div></div>
+<div id="revTrack"><section id="reviews"><h2 class="r">Fan club reviews</h2><p class="dim r">Don’t just take our word for it, listen to the crowd.<br>Here’s what’s playing in our loyal fan club.</p>
+<div class="rail r" role="region" aria-label="Fan club reviews"><div class="strip">
+<div class="card rev"><h3>"The packaging is iconic! I keep it on my shelf like a real record player."</h3><div><div class="stars"><svg class="half" viewBox="0 0 160.2 33.1" aria-hidden="true"><use href="#star"/><use href="#star" x="35.12"/><use href="#star" x="70.24"/><use href="#star" x="105.36"/><g clip-path="inset(0 50% 0 0)"><use href="#star" x="140.47"/></g></svg><span class="dim">4.9</span></div><b>@GlowGirl_99</b><span class="dim">20 y.o., dehydrated skin</span></div></div>
 <div class="card"><img src="assets/img/review-2.webp" alt="Woman wiping her elbow with a round cleansing pad" draggable="false"></div>
 <div class="card rev m"><div><div class="stars"><svg viewBox="0 0 173.6 33.1" aria-hidden="true"><use href="#star"/><use href="#star" x="35.12"/><use href="#star" x="70.24"/><use href="#star" x="105.36"/><use href="#star" x="140.47"/></svg><span class="dim">5.0</span></div><b>@Skincare_DJ</b><span class="dim">18 y.o., dry skin</span></div><h3>"Finally, a pad box I want to leave out on the counter. The tweezers are a game changer! So hygienic."</h3></div>
 <div class="card"><img src="assets/img/review-4.webp" alt="Hands holding the open pad player and lifting out a pad" draggable="false"></div>
-</div></section>
+</div></div></section></div>
 </main>
 
 <div id="footTrack"><footer id="foot" class="halves"><div class="big" aria-hidden="true">CELIMAX PADS</div><canvas id="fc" width="1758" height="1884" role="img" aria-label="Celimax pad player, its lid closing as you scroll"></canvas>
@@ -326,7 +338,8 @@ let pt=performance.now();window.st=[];
 
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});if(M)T.forEach(e=>e.classList.add('r'));$('.r').forEach(e=>io.observe(e));
 
-$('.q button').forEach(b=>b.onclick=()=>{const q=b.parentNode,o=!q.classList.contains('open');$('.q').forEach(x=>{const on=x===q&&o;x.classList.toggle('open',on);x.firstElementChild.setAttribute('aria-expanded',on)})});
+/* the whole card opens and closes, unless text is being selected */
+$('.q').forEach(q=>q.onclick=e=>{if(e.detail&&!getSelection().isCollapsed)return;const o=!q.classList.contains('open');$('.q').forEach(x=>{const on=x===q&&o;x.classList.toggle('open',on);x.firstElementChild.setAttribute('aria-expanded',on)})});
 
 /* keep the page end on a whole pixel, so nothing shows under the footer */
 const ft=id('footTrack'),fit=()=>{ft.style.marginTop='0px';const b=ft.getBoundingClientRect().bottom+scrollY;ft.style.marginTop=Math.ceil(b)-b+'px'};new ResizeObserver(fit).observe(document.querySelector('main'));addEventListener('resize',fit);
@@ -340,10 +353,17 @@ new IntersectionObserver(e=>{seen=e[0].isIntersecting;seen?playFace():face.pause
 for(const t of['loadeddata','canplay'])face.addEventListener(t,playFace);
 for(const t of['pointerdown','touchend','keydown','scroll'])addEventListener(t,playFace,{passive:true});
 
-/* drag to scroll reviews */
-const rail=document.querySelector('.rail');let d=null,v=0;
-rail.addEventListener('pointerdown',e=>{if(M||e.pointerType!=='mouse'||e.button)return;d={x:e.clientX,s:rail.scrollLeft};v=0;rail.setPointerCapture(e.pointerId);rail.classList.add('drag')});
-rail.addEventListener('pointermove',e=>{if(!d)return;const n=d.s-(e.clientX-d.x);v=n-rail.scrollLeft;rail.scrollLeft=n});
-for(const t of['pointerup','pointercancel'])rail.addEventListener(t,()=>{if(!d)return;d=null;rail.classList.remove('drag');if(!still)(function g(){v*=.93;rail.scrollLeft+=v;if(Math.abs(v)>.4&&!d)requestAnimationFrame(g)})()});
+/* reviews: vertical scroll moves the cards, then the page goes on to the footer */
+if(!M){const tr=id('revTrack'),box=id('reviews'),rail=document.querySelector('.rail'),strip=rail.firstElementChild;let x=null,l=performance.now(),d=null,v=0;
+  const room=()=>tr.offsetHeight-box.offsetHeight,over=()=>strip.offsetWidth-rail.clientWidth,go=y=>scrollBy({top:y,behavior:'instant'});
+  (function move(n=performance.now()){const dt=Math.min(60,Math.max(0,n-l));l=n;const b=tr.getBoundingClientRect(),g=cl(((parseFloat(getComputedStyle(box).top)-b.top)/room()-.08)/.8)*over();
+    if(x===null||still)x=g;x+=(g-x)*(1-Math.exp(-dt/95));if(Math.abs(g-x)<.1)x=g;strip.style.transform=`translate3d(${-x}px,0,0)`;requestAnimationFrame(move)})();
+  /* dragging or a sideways swipe moves the same scroll, so the two never disagree */
+  const k=()=>room()*.8/over(),pinned=()=>{const t=parseFloat(getComputedStyle(box).top)-tr.getBoundingClientRect().top;return t>=0&&t<=room()},
+    slide=q=>{if(!pinned())return;const r=room(),t=parseFloat(getComputedStyle(box).top)-tr.getBoundingClientRect().top;go(Math.max(.08*r,Math.min(.88*r,t))+q*k()-t)};
+  rail.addEventListener('pointerdown',e=>{if(e.button||!e.isPrimary)return;d=e.clientX;v=0;if(e.pointerType==='mouse'){rail.setPointerCapture(e.pointerId);rail.classList.add('drag')}});
+  rail.addEventListener('pointermove',e=>{if(d===null)return;v=d-e.clientX;d=e.clientX;if(v)slide(v)});
+  for(const t of['pointerup','pointercancel'])rail.addEventListener(t,()=>{if(d===null)return;d=null;rail.classList.remove('drag');if(!still)(function glide(){v*=.93;if(Math.abs(v)>.4&&d===null&&pinned()){slide(v);requestAnimationFrame(glide)}})()});
+  rail.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)>Math.abs(e.deltaY)){e.preventDefault();slide(e.deltaX)}},{passive:false})}
 </script>
 </body></html>
